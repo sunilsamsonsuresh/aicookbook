@@ -42,6 +42,12 @@ dependencies = [
     "openinference-instrumentation-anthropic>=3.4,<4",
 ]
 
+# Links that PyPI shows on the project page.
+[project.urls]
+Source = "https://github.com/sunilsamsonsuresh/aicookbook"
+Changelog = "https://github.com/sunilsamsonsuresh/aicookbook/blob/main/CHANGELOG.md"
+Issues = "https://github.com/sunilsamsonsuresh/aicookbook/issues"
+
 # ---- Part 4: optional libraries (extras) ----
 # Install them with square brackets, for example: pip install "aicookbook[agents]"
 [project.optional-dependencies]
