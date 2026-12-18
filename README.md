@@ -7,7 +7,7 @@ A Python SDK for building agentic AI apps on Azure.
 - **Any model in Microsoft Foundry.** OpenAI, Anthropic Claude, DeepSeek, Llama, Mistral, Grok and others.
 - **Thin.** Functions give you the normal library clients, so their docs still apply.
 
-**Status:** version 0.1.0, not on PyPI yet. Every module was checked on real Azure: 58 of 60 checks pass. The 2 known gaps are in [CHANGELOG.md](https://github.com/sunilsamsonsuresh/aicookbook/blob/main/CHANGELOG.md).
+**Status:** version 0.1.0, [on PyPI](https://pypi.org/project/aicookbook/). Every module was checked on real Azure: 58 of 60 checks pass. The 2 known gaps are in [CHANGELOG.md](https://github.com/sunilsamsonsuresh/aicookbook/blob/main/CHANGELOG.md).
 
 ## Install
 

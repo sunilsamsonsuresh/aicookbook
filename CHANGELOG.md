@@ -5,7 +5,7 @@ The newest version is at the top.
 Version numbers follow [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 Before 1.0.0, a MINOR version (for example 0.2.0) can contain breaking changes.
 
-## 0.1.0 (not released yet)
+## 0.1.0 (2026-12-18)
 
 The first release.
 
