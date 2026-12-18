@@ -1,0 +1,52 @@
+[
+  {
+    "source": "GUIDE-001",
+    "topic": "wildfire",
+    "content": "Homes in a bushfire area need a clear space of 30 metres around the building. Remove dry plants, dead leaves and wood piles. Use a roof and gutters that do not catch embers."
+  },
+  {
+    "source": "GUIDE-002",
+    "topic": "fireplace",
+    "content": "Open fires in the house need a clean chimney. Sweep the chimney once a year, use a fire guard, and never leave open fires alone in the house."
+  },
+  {
+    "source": "GUIDE-003",
+    "topic": "flood",
+    "content": "Homes in a flood zone need the electric panel above the highest expected water level. Keep sandbags ready and know the way to higher ground."
+  },
+  {
+    "source": "GUIDE-004",
+    "topic": "roof",
+    "content": "Check a roof every year. A roof older than 20 years needs an inspection for loose tiles, leaks and damaged gutters."
+  },
+  {
+    "source": "GUIDE-005",
+    "topic": "roof",
+    "content": "After a storm, look at the roof from the ground. Do not climb up. Call a roofer if you see missing tiles or a bent aerial."
+  },
+  {
+    "source": "GUIDE-006",
+    "topic": "kitchen",
+    "content": "Most kitchen fires start with hot oil. Never leave a pan on the cooker alone, and keep a fire blanket near the cooker."
+  },
+  {
+    "source": "GUIDE-007",
+    "topic": "water",
+    "content": "A burst pipe can flood a room in minutes. Know where the main water valve is, and turn it off before you call a plumber."
+  },
+  {
+    "source": "GUIDE-008",
+    "topic": "security",
+    "content": "Fit good locks on every outside door and on windows on the ground floor. Lights with a motion sensor keep people away at night."
+  },
+  {
+    "source": "GUIDE-009",
+    "topic": "garden",
+    "content": "Cut back trees near power lines and keep the garden path clear of ice in winter, so nobody slips."
+  },
+  {
+    "source": "GUIDE-010",
+    "topic": "smoke alarms",
+    "content": "Fit a smoke alarm on every floor of the house. Test each alarm once a month and change the battery every year."
+  }
+]

@@ -1,0 +1,101 @@
+# pyproject.toml
+# This file tells pip what the aicookbook package is:
+# its name, its version, the Python versions it supports, and the libraries it needs.
+
+# ---- Part 1: the build tool ----
+# setuptools turns our code into a package file that pip can install.
+# It finds the code in the src/ folder automatically.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+# ---- Part 2: what the package is ----
+[project]
+name = "aicookbook"
+# The version of this release. Change it before each new release (see CHANGELOG.md).
+version = "0.1.0"
+description = "A Python SDK for agentic AI apps on Azure: one sign-in, models from any provider in Microsoft Foundry, search, agents, tracing and LLMOps."
+readme = "README.md"
+# Phoenix and LangChain need 3.11 or newer.
+# The LangChain tracer does not support 3.15 yet (checked 2026-12-15).
+requires-python = ">=3.11,<3.15"
+# The license is MIT (decided in A9, 2026-12-18). The full text is in the LICENSE file.
+license = "MIT"
+license-files = ["LICENSE"]
+
+# ---- Part 3: libraries that are always installed ----
+# Rule for version ranges:
+#   lower bound = the version we checked on 2026-12-15
+#   upper bound = the next major version, which may contain breaking changes
+dependencies = [
+    # The OpenAI client. aicookbook connects it to the Foundry v1 endpoint.
+    # It calls every OpenAI-compatible model: OpenAI, DeepSeek, Llama, Grok, Mistral and others.
+    "openai>=3.69,<4",
+    # The Anthropic client (AnthropicFoundry). It calls Claude models in Foundry.
+    "anthropic>=2.21,<3",
+    # Entra ID sign-in (DefaultAzureCredential). Gives us tokens, so we need no API keys.
+    "azure-identity>=1.27,<2",
+    # Phoenix tracing setup.
+    "arize-phoenix-otel>=0.17,<1",
+    # Record every OpenAI-compatible call and every Claude call as a trace automatically.
+    "openinference-instrumentation-openai>=0.1.80,<1",
+    "openinference-instrumentation-anthropic>=3.4,<4",
+]
+
+# ---- Part 4: optional libraries (extras) ----
+# Install them with square brackets, for example: pip install "aicookbook[agents]"
+[project.optional-dependencies]
+
+# For search, storage, documents, database, secrets and audit.
+# The document tool library is added in A4, after we choose the tool.
+data = [
+    "azure-search-documents>=12.1,<13",
+    "azure-storage-blob>=12.31,<13",
+    "azure-cosmos>=4.17,<5",
+    "azure-keyvault-secrets>=4.12,<5",
+    "azure-ai-documentintelligence>=1.0.2,<2",
+]
+
+# For safety: PII masking, harmful content and prompt attacks.
+safety = [
+    "azure-ai-textanalytics>=5.4,<6",
+    # Prompt Shields (check_prompt_attack) is only in 1.1.0b1, a beta (checked 2026-12-17).
+    # Naming the beta here lets pip install it. langchain-azure-ai needs it too.
+    "azure-ai-contentsafety>=1.1.0b1,<2",
+]
+
+# For agents and get_chat_model(): LangChain agents on LangGraph.
+agents = [
+    "langchain>=1.7,<2",
+    "langgraph>=1.3,<2",
+    # Microsoft's LangChain models for Foundry: one class for OpenAI-compatible models,
+    # one for Claude. It brings langchain-openai and langchain-anthropic with it.
+    "langchain-azure-ai>=1.4,<2",
+    # Records every LangChain and agent step as a trace automatically.
+    "openinference-instrumentation-langchain>=0.1.93,<1",
+]
+
+# For prompts, model judges, feedback and trace cost (Phoenix).
+llmops = [
+    "arize-phoenix-client>=5.0,<6",
+]
+
+# Everything above, in one install.
+all = [
+    "aicookbook[data,safety,agents,llmops]",
+]
+
+# For us only: the tools we need to run the tests.
+test = [
+    "pytest>=9.2,<10",
+]
+
+# ---- Part 5: where the code is ----
+# The package code is in src/aicookbook/.
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ---- Part 6: test settings ----
+# pytest looks for tests in the tests/ folder only.
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,22 @@
+# Files made by tools. They must not go into git.
+
+# The virtual environment (local only).
+.venv/
+
+# Files made when the package is built or installed.
+build/
+dist/
+*.egg-info/
+
+# Python and pytest caches.
+__pycache__/
+.pytest_cache/
+
+# Local settings files. aicookbook does not use them, but keep any secret out of git.
+.env
+
+# Files the examples download
+downloads/
+
+# macOS folder files.
+.DS_Store
